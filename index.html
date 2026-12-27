@@ -26,16 +26,16 @@
       --border: #e6dbd0;
       --danger: #b83b3b;
       --danger-light: #fbeaea;
+      --ok: #2f7d4d;
+      --ok-bg: #e6f4ec;
+      --warn: #9a6700;
+      --warn-bg: #fff3d6;
       --shadow: 0 8px 24px rgba(44, 36, 30, 0.06);
       --shadow-lg: 0 18px 42px rgba(44, 36, 30, 0.14);
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -65,670 +65,212 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
     }
 
     .brand h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      line-height: 1.2;
-      color: var(--text);
+      font-size: 1.35rem; line-height: 1.2; color: var(--text);
     }
 
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .brand-sub {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .sync-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 99px;
+      font-size: 0.74rem; font-weight: 600;
+      background: var(--surface-soft); color: var(--text-muted);
     }
+    .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .sync-badge.saving { background: var(--warn-bg); color: var(--warn); }
+    .sync-badge.offline { background: var(--danger-light); color: var(--danger); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid transparent;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.18s ease, transform 0.12s ease;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #e9dfd2; }
+    .btn-danger { background: var(--danger-light); color: var(--danger); }
+    .btn-danger:hover { background: #f5d3d3; }
+    .btn-icon { padding: 7px 10px; font-size: 0.82rem; }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    main { max-width: 1060px; margin: 0 auto; padding: 24px 20px 0; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #e9dfd2;
-    }
-
-    .btn-danger {
-      background: var(--danger-light);
-      color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: #f5d3d3;
-    }
-
-    .btn-icon {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-    }
-
-    main {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 24px 20px 0;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
     }
-
-    .stat-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stat-value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-top: 4px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-value .star-accent {
-      color: var(--star);
-      font-size: 1.35rem;
-    }
+    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .stat-value .star-accent { color: var(--star); font-size: 1.35rem; }
 
     .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 22px; box-shadow: var(--shadow);
     }
-
-    .search-box {
-      flex: 1 1 220px;
-      position: relative;
-    }
-
+    .search-box { flex: 1 1 220px; position: relative; }
     .search-box input {
-      width: 100%;
-      padding: 9px 12px 9px 36px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 9px 12px 9px 36px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.9rem;
+      background: var(--bg); color: var(--text); outline: none;
     }
-
-    .search-box input:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
-
-    .search-box span {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
+    .search-box input:focus { border-color: var(--primary); background: var(--surface); }
+    .search-box span { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.95rem; }
 
     .toolbar select {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-      cursor: pointer;
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.88rem; background: var(--bg);
+      color: var(--text); outline: none; cursor: pointer;
     }
+    .toolbar select:focus { border-color: var(--primary); }
 
-    .toolbar select:focus {
-      border-color: var(--primary);
-    }
+    .view-toggle { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .view-toggle button { border: none; background: var(--bg); color: var(--text-muted); padding: 8px 11px; cursor: pointer; font-size: 0.95rem; }
+    .view-toggle button.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
 
-    .view-toggle {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .view-toggle button {
-      border: none;
-      background: var(--bg);
-      color: var(--text-muted);
-      padding: 8px 11px;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .view-toggle button.active {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .entries-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .entries-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .entries-list { display: flex; flex-direction: column; gap: 14px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(44, 36, 30, 0.09); }
+    .entries-list .card { flex-direction: row; align-items: stretch; }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(44, 36, 30, 0.09);
-    }
+    .card-img-wrap { width: 100%; height: 205px; background: var(--surface-soft); position: relative; overflow: hidden; cursor: pointer; }
+    .entries-list .card-img-wrap { width: 190px; height: auto; min-height: 150px; flex-shrink: 0; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .entries-list .card {
-      flex-direction: row;
-      align-items: stretch;
-    }
-
-    .card-img-wrap {
-      width: 100%;
-      height: 205px;
-      background: var(--surface-soft);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .entries-list .card-img-wrap {
-      width: 190px;
-      height: auto;
-      min-height: 150px;
-      flex-shrink: 0;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .no-photo {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      gap: 6px;
-    }
-
-    .no-photo span {
-      font-size: 2rem;
-      opacity: 0.6;
-    }
+    .no-photo { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.85rem; gap: 6px; }
+    .no-photo span { font-size: 2rem; opacity: 0.6; }
 
     .author-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(44, 36, 30, 0.78);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 99px;
-      backdrop-filter: blur(4px);
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(44, 36, 30, 0.78); color: #fff;
+      font-size: 0.74rem; font-weight: 600; padding: 4px 9px;
+      border-radius: 99px; backdrop-filter: blur(4px);
     }
 
-    .card-body {
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
+    .card-body { padding: 15px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .card-date { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; margin-top: 2px; }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .card-stars { display: flex; align-items: center; gap: 2px; font-size: 1.1rem; }
+    .card-stars .filled { color: var(--star); }
+    .card-stars .empty { color: var(--star-empty); }
+    .card-stars .score-num { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
 
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .card-date {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-
-    .card-stars {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      font-size: 1.1rem;
-    }
-
-    .card-stars .filled {
-      color: var(--star);
-    }
-
-    .card-stars .empty {
-      color: var(--star-empty);
-    }
-
-    .card-stars .score-num {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-left: 6px;
-    }
-
-    .card-comment {
-      font-size: 0.9rem;
-      color: #4a3f36;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid #f2ebe3;
-      margin-top: 4px;
-    }
+    .card-comment { font-size: 0.9rem; color: #4a3f36; line-height: 1.45; white-space: pre-wrap; flex: 1; }
+    .card-footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; border-top: 1px solid #f2ebe3; margin-top: 4px; }
 
     .empty-state {
-      text-align: center;
-      padding: 54px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      text-align: center; padding: 54px 20px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius);
     }
-
-    .empty-state .emoji {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-
-    .empty-state h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      margin-bottom: 6px;
-    }
-
-    .empty-state p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
+    .empty-state .emoji { font-size: 3rem; margin-bottom: 10px; }
+    .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 6px; }
+    .empty-state p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 25, 20, 0.56);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(31, 25, 20, 0.56);
+      backdrop-filter: blur(3px); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 500px;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      padding: 22px;
+      background: var(--surface); border-radius: 18px; width: 100%; max-width: 500px;
+      max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 22px;
       animation: fadeUp 0.18s ease;
     }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-head h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; }
+    .close-btn { background: var(--surface-soft); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--text); }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .modal-head h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-    }
-
-    .close-btn {
-      background: var(--surface-soft);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.1rem;
-      color: var(--text);
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
     .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.94rem;
+      background: var(--bg); color: var(--text); outline: none;
     }
+    .form-control:focus { border-color: var(--primary); background: var(--surface); }
+    textarea.form-control { resize: vertical; min-height: 86px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .form-control:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
+    .star-picker { display: flex; gap: 6px; align-items: center; }
+    .star-picker button { background: none; border: none; font-size: 2rem; line-height: 1; cursor: pointer; color: var(--star-empty); transition: transform 0.1s ease, color 0.1s ease; }
+    .star-picker button.active, .star-picker button:hover { color: var(--star); transform: scale(1.1); }
+    .star-hint { font-size: 0.84rem; color: var(--text-muted); margin-left: 8px; font-weight: 500; }
 
-    textarea.form-control {
-      resize: vertical;
-      min-height: 86px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .star-picker {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .star-picker button {
-      background: none;
-      border: none;
-      font-size: 2rem;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--star-empty);
-      transition: transform 0.1s ease, color 0.1s ease;
-    }
-
-    .star-picker button.active,
-    .star-picker button:hover {
-      color: var(--star);
-      transform: scale(1.1);
-    }
-
-    .star-hint {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-left: 8px;
-      font-weight: 500;
-    }
-
-    .chip-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-group button {
-      flex: 1;
-      min-width: 82px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; min-width: 82px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--text-muted);
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
     }
-
-    .chip-group button.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .chip-group button.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
 
     .photo-drop {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      background: var(--bg);
-      cursor: pointer;
-      position: relative;
-      transition: border-color 0.15s ease;
+      border: 2px dashed var(--border); border-radius: 12px; padding: 16px;
+      text-align: center; background: var(--bg); cursor: pointer; position: relative;
     }
+    .photo-drop:hover { border-color: var(--primary); }
+    .photo-drop input { display: none; }
 
-    .photo-drop:hover {
-      border-color: var(--primary);
-    }
-
-    .photo-drop input {
-      display: none;
-    }
-
-    .photo-preview-wrap {
-      position: relative;
-      display: none;
-    }
-
-    .photo-preview-wrap img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
+    .photo-preview-wrap { position: relative; display: none; }
+    .photo-preview-wrap img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; display: block; }
     .remove-photo-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(44, 36, 30, 0.8);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
+      position: absolute; top: 8px; right: 8px; background: rgba(44, 36, 30, 0.8);
+      color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
-    .lightbox-modal {
-      max-width: 760px;
-      padding: 14px;
-      background: #1d1815;
-      color: #fff;
-    }
-
-    .lightbox-modal img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .lightbox-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 4px 2px;
-      font-size: 0.92rem;
-    }
+    .lightbox-modal { max-width: 760px; padding: 14px; background: #1d1815; color: #fff; }
+    .lightbox-modal img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 10px; display: block; }
+    .lightbox-caption { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 2px; font-size: 0.92rem; }
 
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #2c241e;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 80;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #2c241e; color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 0.88rem; font-weight: 500; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 80;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
-      .stat-card {
-        padding: 12px 10px;
-        text-align: center;
-      }
-      .stat-value {
-        justify-content: center;
-        font-size: 1.3rem;
-      }
-      .entries-list .card {
-        flex-direction: column;
-      }
-      .entries-list .card-img-wrap {
-        width: 100%;
-        height: 190px;
-      }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-card { padding: 12px 10px; text-align: center; }
+      .stat-value { justify-content: center; font-size: 1.3rem; }
+      .entries-list .card { flex-direction: column; }
+      .entries-list .card-img-wrap { width: 100%; height: 190px; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -740,7 +282,10 @@
         <div class="brand-icon">🍽️</div>
         <div>
           <h1>Nuestro Registro Gastronómico</h1>
-          <p>Todos los lugares donde comemos y qué tan ricos son</p>
+          <div class="brand-sub">
+            <span>Sincronizado para los dos</span>
+            <span class="sync-badge" id="syncBadge">Conectando...</span>
+          </div>
         </div>
       </div>
       <div class="header-actions">
@@ -810,7 +355,7 @@
             <div id="photoPlaceholder">
               <div style="font-size: 1.8rem; margin-bottom: 4px;">📸</div>
               <div style="font-size: 0.9rem; font-weight: 600;">Tocá para subir o sacar una foto</div>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Se optimiza automáticamente para ahorrar espacio</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Se optimiza automáticamente para subir rápido</div>
             </div>
           </div>
           <div class="photo-preview-wrap" id="photoPreviewWrap">
@@ -821,7 +366,7 @@
 
         <div class="form-group">
           <label for="brandInput">Marca / Lugar *</label>
-          <input type="text" id="brandInput" class="form-control" placeholder="Ej: Hoppiness Club, Plus Beef, Pizzería..." required />
+          <input type="text" id="brandInput" class="form-control" placeholder="Ej: Indio Burguers, Hoppiness Club..." required />
         </div>
 
         <div class="form-group">
@@ -858,7 +403,7 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="cancelEntryBtn">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar registro</button>
+          <button type="submit" class="btn btn-primary" id="saveEntryBtn">Guardar registro</button>
         </div>
       </form>
     </div>
@@ -871,7 +416,7 @@
         <button class="close-btn" id="closeBackupModal">×</button>
       </div>
       <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
-        Los registros se guardan en este navegador. Usá estas opciones para descargar una copia o pasarlos al celular de tu novia.
+        Los registros se sincronizan automáticamente en la nube entre los dos. También podés descargar una copia o importar un respaldo anterior (acepta "brand" y "place").
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button class="btn btn-primary" id="exportBtn" style="justify-content: center;">⬇️ Descargar respaldo (.json)</button>
@@ -890,7 +435,7 @@
         <button class="close-btn" id="closeDeleteModal">×</button>
       </div>
       <p style="font-size: 0.92rem; color: var(--text-muted);">
-        Se va a borrar <strong id="deleteTargetName" style="color: var(--text);"></strong> de forma permanente.
+        Se va a borrar <strong id="deleteTargetName" style="color: var(--text);"></strong> para los dos.
       </p>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="cancelDeleteBtn">Cancelar</button>
@@ -912,6 +457,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const DB_BASE = 'https://registro-comida-d808e-default-rtdb.firebaseio.com/registros';
     const STORAGE_KEY = 'nuestro_registro_gastronomico_v1';
     const STAR_LABELS = ['', 'Malo 😕', 'Zafa 😐', 'Bueno 🙂', 'Muy rico 😋', '¡Espectacular! 🤤'];
 
@@ -921,7 +467,9 @@
     let currentPhotoData = '';
     let deleteId = null;
     let viewMode = 'grid';
+    let isSyncing = false;
 
+    const syncBadge = document.getElementById('syncBadge');
     const entriesContainer = document.getElementById('entriesContainer');
     const statCount = document.getElementById('statCount');
     const statAvg = document.getElementById('statAvg');
@@ -959,6 +507,11 @@
     const lightboxTitle = document.getElementById('lightboxTitle');
     const toast = document.getElementById('toast');
 
+    function setSyncStatus(state, text) {
+      syncBadge.className = 'sync-badge ' + (state || '');
+      syncBadge.textContent = text;
+    }
+
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
@@ -966,21 +519,86 @@
       showToast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    function loadEntries() {
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        // Ignore quota errors on local cache
+      }
+    }
+
+    function loadLocalCache() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        entries = raw ? JSON.parse(raw) : [];
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) entries = parsed;
+        }
       } catch {
         entries = [];
       }
     }
 
-    function saveEntries() {
+    function normalizeEntry(item, fallbackId) {
+      if (!item || typeof item !== 'object') return null;
+      const brand = item.brand || item.place || '';
+      if (!brand) return null;
+      return {
+        id: String(item.id || fallbackId || Date.now()),
+        brand,
+        rating: Number(item.rating) || 1,
+        date: item.date || todayISO(),
+        author: item.author || 'Los dos',
+        comment: item.comment || '',
+        photo: item.photo || '',
+        createdAt: Number(item.createdAt) || Date.now()
+      };
+    }
+
+    async function fetchFromFirebase(silent = false) {
+      if (isSyncing) return;
+      isSyncing = true;
+      if (!silent) setSyncStatus('saving', '↻ Sincronizando...');
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        const res = await fetch(`${DB_BASE}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const list = [];
+        if (data && typeof data === 'object') {
+          Object.entries(data).forEach(([key, val]) => {
+            const norm = normalizeEntry(val, key);
+            if (norm) list.push(norm);
+          });
+        }
+        entries = list;
+        saveLocalCache();
+        render();
+        setSyncStatus('ok', '● Sincronizado');
       } catch {
-        showToast('Almacenamiento lleno. Probá exportar respaldo o usar menos fotos.');
+        setSyncStatus('offline', '○ Sin conexión');
+      } finally {
+        isSyncing = false;
       }
+    }
+
+    async function putEntryFirebase(entry) {
+      setSyncStatus('saving', '↑ Guardando...');
+      const res = await fetch(`${DB_BASE}/${encodeURIComponent(entry.id)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setSyncStatus('ok', '● Sincronizado');
+    }
+
+    async function deleteEntryFirebase(id) {
+      setSyncStatus('saving', '↑ Borrando...');
+      const res = await fetch(`${DB_BASE}/${encodeURIComponent(id)}.json`, {
+        method: 'DELETE'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setSyncStatus('ok', '● Sincronizado');
     }
 
     function todayISO() {
@@ -1030,7 +648,7 @@
       }
     }
 
-    function compressImage(file, maxSize = 800, quality = 0.78) {
+    function compressImage(file, maxSize = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -1129,7 +747,7 @@
 
       entriesContainer.innerHTML = list.map(e => `
         <article class="card">
-          <div class="card-img-wrap" ${e.photo ? `onclick="openLightbox('${e.id}')"` : ''}>
+          <div class="card-img-wrap" ${e.photo ? `onclick="openLightbox('${escapeHTML(e.id)}')"` : ''}>
             ${e.photo
               ? `<img src="${e.photo}" alt="${escapeHTML(e.brand)}" loading="lazy" />`
               : `<div class="no-photo"><span>🍽️</span>Sin foto</div>`
@@ -1144,8 +762,8 @@
             <div class="card-stars">${renderStarsHTML(Number(e.rating))}</div>
             ${e.comment ? `<p class="card-comment">${escapeHTML(e.comment)}</p>` : '<p class="card-comment" style="color:var(--text-muted);font-style:italic;">Sin comentario</p>'}
             <div class="card-footer">
-              <button class="btn btn-secondary btn-icon" onclick="openEditModal('${e.id}')">✏️ Editar</button>
-              <button class="btn btn-danger btn-icon" onclick="openDeleteModal('${e.id}')">🗑️ Borrar</button>
+              <button class="btn btn-secondary btn-icon" onclick="openEditModal('${escapeHTML(e.id)}')">✏️ Editar</button>
+              <button class="btn btn-danger btn-icon" onclick="openDeleteModal('${escapeHTML(e.id)}')">🗑️ Borrar</button>
             </div>
           </div>
         </article>
@@ -1179,9 +797,7 @@
       entryModal.classList.add('open');
     }
 
-    function closeEntryModal() {
-      entryModal.classList.remove('open');
-    }
+    function closeEntryModal() { entryModal.classList.remove('open'); }
 
     function openDeleteModal(id) {
       const item = entries.find(e => e.id === id);
@@ -1203,13 +819,8 @@
     document.getElementById('closeEntryModal').addEventListener('click', closeEntryModal);
     document.getElementById('cancelEntryBtn').addEventListener('click', closeEntryModal);
 
-    starButtons.forEach(btn => {
-      btn.addEventListener('click', () => setRating(btn.dataset.value));
-    });
-
-    authorButtons.forEach(btn => {
-      btn.addEventListener('click', () => setAuthor(btn.dataset.author));
-    });
+    starButtons.forEach(btn => btn.addEventListener('click', () => setRating(btn.dataset.value)));
+    authorButtons.forEach(btn => btn.addEventListener('click', () => setAuthor(btn.dataset.author)));
 
     photoDrop.addEventListener('click', () => photoInput.click());
     photoInput.addEventListener('change', async e => {
@@ -1224,13 +835,15 @@
     });
     removePhotoBtn.addEventListener('click', () => setPhotoPreview(''));
 
-    entryForm.addEventListener('submit', e => {
+    entryForm.addEventListener('submit', async e => {
       e.preventDefault();
       if (!currentRating) {
         showToast('Elegí una puntuación de 1 a 5 estrellas.');
         return;
       }
 
+      const saveBtn = document.getElementById('saveEntryBtn');
+      saveBtn.disabled = true;
       const id = entryIdInput.value;
       const data = {
         id: id || String(Date.now()),
@@ -1243,18 +856,25 @@
         createdAt: id ? (entries.find(x => x.id === id)?.createdAt || Date.now()) : Date.now()
       };
 
-      if (id) {
-        const idx = entries.findIndex(x => x.id === id);
-        if (idx !== -1) entries[idx] = data;
-        showToast('Registro actualizado');
-      } else {
-        entries.unshift(data);
-        showToast('¡Comida guardada!');
+      try {
+        await putEntryFirebase(data);
+        if (id) {
+          const idx = entries.findIndex(x => x.id === id);
+          if (idx !== -1) entries[idx] = data;
+          showToast('Registro actualizado para los dos');
+        } else {
+          entries.unshift(data);
+          showToast('¡Comida guardada para los dos!');
+        }
+        saveLocalCache();
+        render();
+        closeEntryModal();
+      } catch {
+        setSyncStatus('offline', '○ Error al guardar');
+        showToast('No se pudo sincronizar. Revisá tu conexión.');
+      } finally {
+        saveBtn.disabled = false;
       }
-
-      saveEntries();
-      render();
-      closeEntryModal();
     });
 
     searchInput.addEventListener('input', render);
@@ -1276,14 +896,21 @@
 
     document.getElementById('closeDeleteModal').addEventListener('click', () => deleteModal.classList.remove('open'));
     document.getElementById('cancelDeleteBtn').addEventListener('click', () => deleteModal.classList.remove('open'));
-    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
       if (!deleteId) return;
-      entries = entries.filter(e => e.id !== deleteId);
-      saveEntries();
-      render();
-      deleteModal.classList.remove('open');
-      deleteId = null;
-      showToast('Registro eliminado');
+      const targetId = deleteId;
+      try {
+        await deleteEntryFirebase(targetId);
+        entries = entries.filter(e => e.id !== targetId);
+        saveLocalCache();
+        render();
+        deleteModal.classList.remove('open');
+        deleteId = null;
+        showToast('Registro eliminado para los dos');
+      } catch {
+        setSyncStatus('offline', '○ Error al borrar');
+        showToast('No se pudo borrar en la nube.');
+      }
     });
 
     document.getElementById('backupBtn').addEventListener('click', () => backupModal.classList.add('open'));
@@ -1304,26 +931,27 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = async ev => {
         try {
           const imported = JSON.parse(ev.target.result);
           if (!Array.isArray(imported)) throw new Error();
           const existingIds = new Set(entries.map(x => x.id));
           let added = 0;
-          imported.forEach(item => {
-            const itemBrand = item && (item.brand || item.place);
-            if (itemBrand && !existingIds.has(item.id)) {
-              item.brand = itemBrand;
+          for (const raw of imported) {
+            const item = normalizeEntry(raw);
+            if (item && !existingIds.has(item.id)) {
+              await putEntryFirebase(item);
               entries.push(item);
+              existingIds.add(item.id);
               added++;
             }
-          });
-          saveEntries();
+          }
+          saveLocalCache();
           render();
           backupModal.classList.remove('open');
-          showToast(`Se importaron ${added} registro(s) nuevo(s)`);
+          showToast(`Se importaron y sincronizaron ${added} registro(s)`);
         } catch {
-          showToast('El archivo no es un respaldo válido.');
+          showToast('El archivo no es un respaldo válido o falló la conexión.');
         }
       };
       reader.readAsText(file);
@@ -1337,8 +965,15 @@
       });
     });
 
-    loadEntries();
+    loadLocalCache();
     render();
+    fetchFromFirebase(false);
+    setInterval(() => {
+      if (!document.hidden && !entryModal.classList.contains('open')) {
+        fetchFromFirebase(true);
+      }
+    }, 8000);
+    window.addEventListener('focus', () => fetchFromFirebase(true));
   </script>
 </body>
 </html>
