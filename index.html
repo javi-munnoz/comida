@@ -159,7 +159,6 @@
       padding: 24px 20px 0;
     }
 
-    /* Stats bar */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -198,7 +197,6 @@
       font-size: 1.35rem;
     }
 
-    /* Toolbar */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -281,7 +279,6 @@
       font-weight: 700;
     }
 
-    /* Gallery */
     .entries-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -436,7 +433,6 @@
       margin-top: 4px;
     }
 
-    /* Empty state */
     .empty-state {
       text-align: center;
       padding: 54px 20px;
@@ -462,7 +458,6 @@
       margin-bottom: 18px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -559,7 +554,6 @@
       gap: 12px;
     }
 
-    /* Interactive stars */
     .star-picker {
       display: flex;
       gap: 6px;
@@ -589,7 +583,6 @@
       font-weight: 500;
     }
 
-    /* Author chips */
     .chip-group {
       display: flex;
       gap: 8px;
@@ -616,7 +609,6 @@
       color: var(--primary);
     }
 
-    /* Photo upload */
     .photo-drop {
       border: 2px dashed var(--border);
       border-radius: 12px;
@@ -669,7 +661,6 @@
       margin-top: 20px;
     }
 
-    /* Lightbox */
     .lightbox-modal {
       max-width: 760px;
       padding: 14px;
@@ -693,7 +684,6 @@
       font-size: 0.92rem;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -804,7 +794,6 @@
     <section id="entriesContainer" class="entries-grid"></section>
   </main>
 
-  <!-- Modal Agregar / Editar -->
   <div class="modal-backdrop" id="entryModal">
     <div class="modal">
       <div class="modal-head">
@@ -875,7 +864,6 @@
     </div>
   </div>
 
-  <!-- Modal Respaldo -->
   <div class="modal-backdrop" id="backupModal">
     <div class="modal" style="max-width: 440px;">
       <div class="modal-head">
@@ -895,7 +883,6 @@
     </div>
   </div>
 
-  <!-- Modal Confirmar Eliminación -->
   <div class="modal-backdrop" id="deleteModal">
     <div class="modal" style="max-width: 390px;">
       <div class="modal-head">
@@ -912,7 +899,6 @@
     </div>
   </div>
 
-  <!-- Modal Lightbox -->
   <div class="modal-backdrop" id="lightboxModal">
     <div class="modal lightbox-modal">
       <img id="lightboxImg" alt="Foto ampliada" />
@@ -936,7 +922,6 @@
     let deleteId = null;
     let viewMode = 'grid';
 
-    // Elements
     const entriesContainer = document.getElementById('entriesContainer');
     const statCount = document.getElementById('statCount');
     const statAvg = document.getElementById('statAvg');
@@ -1214,7 +1199,6 @@
       lightboxModal.classList.add('open');
     }
 
-    // Event listeners
     document.getElementById('newEntryBtn').addEventListener('click', openNewModal);
     document.getElementById('closeEntryModal').addEventListener('click', closeEntryModal);
     document.getElementById('cancelEntryBtn').addEventListener('click', closeEntryModal);
@@ -1290,7 +1274,6 @@
       render();
     });
 
-    // Delete modal
     document.getElementById('closeDeleteModal').addEventListener('click', () => deleteModal.classList.remove('open'));
     document.getElementById('cancelDeleteBtn').addEventListener('click', () => deleteModal.classList.remove('open'));
     document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
@@ -1303,7 +1286,6 @@
       showToast('Registro eliminado');
     });
 
-    // Backup modal
     document.getElementById('backupBtn').addEventListener('click', () => backupModal.classList.add('open'));
     document.getElementById('closeBackupModal').addEventListener('click', () => backupModal.classList.remove('open'));
 
@@ -1329,7 +1311,9 @@
           const existingIds = new Set(entries.map(x => x.id));
           let added = 0;
           imported.forEach(item => {
-            if (item && item.brand && !existingIds.has(item.id)) {
+            const itemBrand = item && (item.brand || item.place);
+            if (itemBrand && !existingIds.has(item.id)) {
+              item.brand = itemBrand;
               entries.push(item);
               added++;
             }
@@ -1346,7 +1330,6 @@
       e.target.value = '';
     });
 
-    // Lightbox close
     document.getElementById('closeLightboxBtn').addEventListener('click', () => lightboxModal.classList.remove('open'));
     [entryModal, backupModal, deleteModal, lightboxModal].forEach(modal => {
       modal.addEventListener('click', e => {
@@ -1354,7 +1337,6 @@
       });
     });
 
-    // Init
     loadEntries();
     render();
   </script>
